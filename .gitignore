@@ -46,3 +46,14 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# env
+.env*.local
+.env
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# vercel
+.vercel

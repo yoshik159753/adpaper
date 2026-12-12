@@ -21,6 +21,17 @@ Dropbox 上の AsciiDoc を、ブラウザ(PC・タブレット・スマホ)か�
 | `/spikes/dropbox/` | PKCE ログイン、フォルダ一覧、ファイルの読み書き、rev による競合検知、トークン期限の動作確認 |
 | `/spikes/editor/` | CodeMirror 6 による AsciiDoc ライブプレビュー(記号を隠す)と、スマホでの日本語入力の確認 |
 
+## ブランチと公開の流れ
+
+| ブランチ | 役割 | Vercel |
+| --- | --- | --- |
+| `claude/...` などの作業ブランチ | 機能ごとの作業。**`staging` に向けて PR を出す** | PR ごとのプレビュー |
+| `staging` | 動作確認用。作業ブランチの PR をここにまとめる | 固定のプレビュー URL(`adpaper-git-staging-<チーム名>.vercel.app`) |
+| `main` | 本番。確認できた `staging` を PR で `main` に取り込む | 本番 |
+
+- Dropbox の Redirect URI には、固定の URL(`staging` と本番)を登録する。PR ごとの URL は変わるので登録しない
+- 環境変数 `NEXT_PUBLIC_DROPBOX_APP_KEY` は Vercel の Preview と Production の両方に登録する
+
 ## 開発
 
 ```bash
